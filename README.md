@@ -8,8 +8,8 @@ In api run npm install. Create api/.env locally with MONGODB_URI=mongodb://127.0
 
 1. Start MongoDB or configure Atlas.
 2. Optionally run npm run seed to publish six original examples. Existing slugs are skipped. Run only against the intended database with write access.
-3. Run npm run dev. Check http://localhost:4000/health.
-4. For Render use root api, build npm install --include=dev && npm run build, start npm start, health path /health. Set MONGODB_URI in Render. PORT is supplied by the host. Set TRUST_PROXY_HOPS=1 only behind exactly one trusted proxy.
+3. Run npm run dev. Check http://localhost:4000/api/health. The original /health route also works.
+4. For Render use root api, build npm install --include=dev && npm run build, start npm start, health path /api/health. Set MONGODB_URI in Render. PORT is supplied by the host. Set TRUST_PROXY_HOPS=1 only behind exactly one trusted proxy.
 
 The lessons collection uses slug (unique lowercase letters, digits and hyphens), title, topic, summary, body (paragraph strings), createdAt and published. See api/src/samples.ts for examples. Publish only reviewed entries by setting published to true. Manage posts in the [owner publishing studio](ADMIN.md). The public library remains read-only. All writing endpoints require an owner session.
 

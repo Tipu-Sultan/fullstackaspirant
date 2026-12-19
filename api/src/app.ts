@@ -8,7 +8,7 @@ export const app = express()
 if (process.env.TRUST_PROXY_HOPS === '1') app.set('trust proxy', 1)
 app.use(helmet())
 app.use(cors({ methods: ['GET', 'HEAD', 'POST'] }))
-app.get('/health', (_, res) => {
+app.get(['/api/health', '/health'], (_, res) => {
   const ok = mongoose.connection.readyState === 1
   res.status(ok ? 200 : 503).json({ ok })
 })
