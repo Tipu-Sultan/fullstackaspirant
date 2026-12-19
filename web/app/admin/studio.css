@@ -1,0 +1,82 @@
+.studio { max-width: 1020px; margin: auto; padding-bottom: 70px }
+.studioTop { padding: 20px 0; border-bottom: 1px solid var(--border) }
+.studio h1 { font-size: clamp(32px,5vw,54px); margin: 12px 0 }
+.studio h3 { margin: 8px 0; font-size: 22px; overflow-wrap: anywhere }
+.studio section { margin: 32px 0 }
+.studio form:not([hidden]), .studio fieldset { display: grid; gap: 18px; align-items: stretch; grid-template-columns: minmax(0,1fr) }
+.studio [hidden] { display: none }
+.studio fieldset { border: none; padding: 0; margin: 0; min-width: 0 }
+.studio button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 15px }
+.studio button:disabled { opacity: .55; cursor: wait }
+.studio button:not(:disabled):hover { box-shadow: 2px 3px var(--navy) }
+.studio .quiet { color: var(--navy); background: white; border: 1px solid #b7bac5 }
+.studio .danger, .studio [role=alert] { background: #ffeae5; color: #872e20; border-radius: 10px; padding: 12px }
+.studio [role=status] { color: #295214; font-weight: bold }
+.studio label { display: grid; gap: 6px; font-size: 15px; font-weight: 650 }
+.studio :is(input, textarea, select) {
+  width: 100%; min-width: 0; border: 1px solid #abb0bf; font: 16px/1.55 Arial,sans-serif;
+  background: white; border-radius: 10px; color: var(--navy); padding: 12px;
+}
+.studio textarea { resize: vertical }
+.loginBox, .editor {
+  max-width: 480px; background: white; margin: 7vh auto;
+  padding: clamp(20px,4vw,40px); border-radius: 22px;
+  border: 1.5px solid; box-shadow: 5px 6px var(--navy);
+}
+.loginBox h1 { font-size: 36px }
+.studio form :is(h1,p) { margin: 0 }
+.loginIcon { display: grid; place-items: center; width: 56px; height: 56px; font-size: 26px; background: #cafa65; border: 1px solid; border-radius: 16px }
+.stats, .editorPair { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 24px 0 }
+.stats button { flex-direction: column; align-items: flex-start; padding: 18px; text-align: left }
+.stats button[aria-pressed=true] { background: #ded7ff; border-color: var(--navy) }
+.stats strong { font-size: 32px; line-height: 1 }
+.studio form.postSearch:not([hidden]) { grid-template-columns: minmax(0,1fr) auto; gap: 8px; margin-bottom: 18px }
+.postRow { padding: 22px 0; border-top: 1px solid var(--border) }
+.postRow > div { min-width: 0; max-width: 100% }
+.postRow time { color: #606174; font-size: 14px }
+.sessionActions { margin-top: 32px; border-top: 1px solid var(--border); padding: 24px 0 }
+.editor { max-width: 850px; margin-top: 24px }
+.editorPair { grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0 }
+.editor summary { cursor: pointer; font-weight: bold; padding: 14px 0 }
+.revision { border-top: 1px solid var(--border); padding: 14px 0; overflow-wrap: anywhere }
+.postPreview p, main article p { white-space: pre-wrap }
+@media(max-width:650px) {
+  .stats { grid-template-columns: 1fr 1fr }
+  .editorPair { grid-template-columns: 1fr }
+  .studio .row { gap: 10px }
+  .studio button { padding: 10px 12px }
+  .studioTop > a:last-child { font-size: 13px }
+}
+.richBox { min-width: 0; border: 1px solid #abb0bf; border-radius: 14px; background: white }
+.richBox:focus-within { border-color: #7453ce }
+.tools { position: sticky; z-index: 3; top: 0; background: #f4f1ff; border-radius: 14px 14px 0 0; border-bottom: 1px solid var(--rule,#d5d6e1); padding: 6px }
+.tools, .tableTools { display: flex; flex-wrap: wrap; gap: 3px }
+.studio .tools button { color: var(--navy); background: transparent; border: none; min-height: 39px; min-width: 39px; padding: 6px; border-radius: 8px; font-size: 16px }
+.studio .tools button[aria-pressed=true] { background: #cafa65 }
+.studio .tableTools button { font-size: 13px; background: white }
+.richBox .writing { min-height: 350px; padding: 18px; outline: none; font-size: 17px; overflow-x: auto }
+.writing .ProseMirror-selectednode { outline: 3px solid #7453ce }
+.writing .selectedCell { background: #e6fac2 }
+.writing .embeddedClip iframe { pointer-events: none }
+.richBox [role=status] { padding: 12px; overflow-wrap: anywhere }
+@media(max-width:600px) {
+  .studio .editor { padding: 14px }
+  .tools { max-height: 32vh; overflow: auto }
+  .writing table { display: block; overflow-x: auto }
+}
+.studio { max-width: 1160px }
+.studioTabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:24px 0; padding:7px; background:#edece5; border-radius:16px }
+.studioTabs button { background:transparent; color:var(--navy); border:none; min-width:0 }
+.studioTabs button[aria-pressed=true] { background:#171927; color:white }
+.studio .postRow { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; padding:22px 0; align-items:center }
+.studio .postRow h3 { font-size:clamp(18px,1.65vw,22px); line-height:1.52; letter-spacing:0; text-wrap:pretty; margin:6px 0 }
+.studio .postRow > .row { gap:8px; justify-content:flex-start }
+.studio .postRow button { padding:10px 14px; font-size:14px }
+.studio .publishNow { background:#cafa65; color:#171927; border:1px solid }
+@media(max-width:850px){
+  .studio .postRow { grid-template-columns:minmax(0,1fr); gap:12px }
+  .studioTabs { grid-template-columns:1fr 1fr }
+}
+@media(max-width:450px) {
+  .studio .postRow button, .studioTabs button { padding:9px; font-size:13px; gap:5px }
+}

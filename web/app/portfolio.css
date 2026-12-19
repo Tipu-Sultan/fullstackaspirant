@@ -1,0 +1,51 @@
+svg.lucide { display: inline-block; vertical-align: middle; width: revert; flex: none; background: transparent }
+.inlineIcon { display: inline-flex; align-items: center; gap: 9px }
+header nav { gap: 18px }
+.journey ol { list-style: none; padding: 0 }
+.journey li { display: flex; gap: 22px; padding: 24px 0; border-top: 1px solid var(--border) }
+.journey li span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  background: #bab0ff;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+.journey li:nth-child(even) span { background: #cafa65 }
+.journey h3, .journey p { margin: 8px 0; max-width: 760px }
+article h1 em, .contact em { font-family: Georgia,serif; background: linear-gradient(transparent 70%,#cafa65 70%) }
+.contact { display: grid; grid-template-columns: 2fr 3fr; gap: 5%; overflow-wrap: anywhere }
+.contactForm {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: end;
+  padding: clamp(18px,3vw,36px);
+  background: #e6e1ff;
+  border: 1.5px solid;
+  border-radius: 20px;
+  gap: 20px;
+}
+.contactForm label { font-weight: bold; font-size: 15px }
+.contactForm input, .contactForm textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px;
+  border: 1px solid var(--navy);
+  border-radius: 10px;
+  font: 16px/1.5 Arial,sans-serif;
+  resize: vertical;
+}
+.contactForm [hidden] { display: none }
+.contactForm label:nth-of-type(3), .contactForm label:last-of-type, .contactForm [role] { grid-column: 1/-1 }
+.contactForm button { justify-self: start }
+.contactForm button:disabled { opacity: .7; cursor: wait }
+@media(max-width: 900px) {
+  .contact { grid-template-columns: 1fr; gap: 28px }
+  header nav { gap: 12px; justify-content: center }
+}
+@media(max-width: 600px) {
+  .contactForm { grid-template-columns: minmax(0,1fr) }
+  .journey li { gap: 12px }
+}

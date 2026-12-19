@@ -1,0 +1,35 @@
+.reading {
+  --rule: #d5d6e1;
+  color: #272936;
+  font: 1.14rem/1.8 Georgia, serif;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.reading :is(h2,h3) { font-family: Arial,sans-serif; margin: 1.65em 0 .55em; line-height: 1.2; letter-spacing: -.035em }
+.reading h2 { font-size: clamp(1.55rem,4vw,2.15rem) }
+.reading h3 { font-size: clamp(1.25rem,3vw,1.55rem) }
+.reading p, .studio .editor .reading p { color: inherit; margin: .9em 0; font: inherit; white-space: pre-wrap }
+.reading ul, .reading ol { padding-left: 1.5em }
+.reading li p { margin: .25em 0 }
+.reading blockquote { margin: 1.6em 0; padding: .25em 1.25em; background: #efebff; border-left: 4px solid #7c61d6; border-radius: 0 12px 12px 0 }
+.reading code { padding: .15em .35em; border-radius: 5px; background: #e9e5fb; font: .88em/1.7 Consolas,monospace }
+.reading pre {
+  max-width: 100%; overflow-x: auto; background: #171927; color: #e7e7fc;
+  padding: 1.2em; border-radius: 14px; tab-size: 2; white-space: pre;
+}
+.reading pre code { padding: 0; color: inherit; background: transparent; font-size: .86em }
+.reading figure { margin: 2em 0 }
+.reading img { display: block; max-width: 100%; height: auto; margin: 1.5em auto; border-radius: 14px }
+.reading iframe { display: block; width: 100%; aspect-ratio: 16/9; border: none; border-radius: 14px; background: #171927 }
+.reading .tableScroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; margin: 1.6em 0 }
+.reading table { border-collapse: collapse; width: 100%; font: 1rem/1.5 Arial,sans-serif; background: white }
+.reading th, .reading td { padding: .8em 1em; text-align: left; vertical-align: top; min-width: 8em; border: 1px solid var(--rule) }
+.reading th { background: #ded7ff }
+.reading tr:nth-child(even) td { background: #f7f7fb }
+.reading :is(td,th) p, .studio .editor .reading :is(td,th) p { margin: 0 }
+.reading hr { margin: 2rem 0; border: none; border-top: 1px solid var(--rule) }
+@media(max-width: 600px) {
+  .reading { font-size: 1.075rem; line-height: 1.72 }
+  .reading pre { padding: .9em }
+  .reading th, .reading td { padding: .65em }
+}

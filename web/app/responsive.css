@@ -1,0 +1,157 @@
+/* Only primary calls to action and submit buttons use a directional fill. */
+:is(.button, form > button) {
+  background-image: linear-gradient(#cafa65,#cafa65);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  transition: background-size .32s ease, color .24s ease, box-shadow .22s;
+}
+:is(.button, form > button):is(:hover,:focus-visible,:active):not(:disabled) {
+  background-size: 100% 100%;
+  color: var(--navy);
+}
+.brand span { font-family: "Segoe UI", Arial, sans-serif; font-weight: 800; letter-spacing: -.045em; white-space: nowrap }
+.brand em { font: italic 600 1.08em Georgia, serif; letter-spacing: -.055em }
+header nav a, .actions a:not(.button), .project a { padding: 9px; border-radius: 12px }
+header nav { gap: 5px }
+.actions a:not(.button):hover, .project a:hover, .projectLinks a:hover { color: #6349a0 }
+.otherProjects { margin-top: 18px }
+.otherProjects summary { display: list-item; font-size: 16px; cursor: pointer; padding: 14px 0; font-weight: bold }
+.buildCard { display: flex; flex-direction: column }
+.buildCard p { flex: 1 }
+.projectLinks { display: flex; justify-content: space-between; margin-top: 16px; border-top: 1px solid var(--border) }
+.projectLinks a { display: inline-flex; gap: 6px; align-items: center; min-height: 44px }
+:focus-visible { outline: 3px solid #7654cb; outline-offset: 4px }
+footer a:hover { color: #cafa65 }
+.builds { display: grid; gap: 16px; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 16px }
+.builds .buildCard { background: #fff; padding: 24px; border: 1.5px solid; border-radius: 18px; transition: box-shadow .25s }
+.builds .buildCard:hover { box-shadow: 4px 5px var(--navy) }
+.builds .row { font-size: 22px }
+.builds .row svg:first-child { padding: 11px; width: 50px; height: 50px; background: #bab0ff; border-radius: 15px }
+.builds .buildCard:nth-child(2) .row svg:first-child { background: #cafa65 }
+.builds .buildCard:last-child .row svg:first-child { background: #ffbb98 }
+.builds p { font-weight: 400; font-size: 16px; margin-bottom: 0 }
+.loader { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 44vh }
+.loader strong { font-size: 24px; letter-spacing: -.04em }
+.thinking { display: grid; place-items: center; position: relative; background: #d9d3ff; border-radius: 24px; margin: 36px 0 14px; width: 90px; height: 75px; border: 2px solid; box-shadow: 4px 4px; font-size: 36px }
+.thinking svg:first-child:not(:only-of-type) { position: absolute; top: -29px; left: -14px; background: #cafa65; border-radius: 50%; border: 2px solid; width: 44px; height: 44px; padding: 6px }
+.thoughts { position: absolute; top: -19px; right: -18px; display: flex; gap: 4px; padding: 10px; border-radius: 18px 18px 18px 2px; background: var(--navy) }
+.thoughts i { width: 5px; height: 5px; border-radius: 50%; background: #fff }
+.compact.loader { flex-direction: row; min-height: auto }
+.compact .thinking { display: flex; width: auto; height: auto; margin: 0; font-size: 16px; background: transparent; box-shadow: none; border: none }
+.compact .thoughts { position: static; padding: 5px }
+@keyframes ponder { 50% { transform: translateY(-4px); background: #cafa65 } }
+@keyframes idea { 50% { transform: rotate(-14deg) translateY(-4px) } }
+@media(prefers-reduced-motion:no-preference) {
+  .thoughts i { animation: ponder 1s ease-in-out infinite }
+  .thoughts i:nth-child(2) { animation-delay: .14s }
+  .thoughts i:last-child { animation-delay: .28s }
+  .thinking svg:first-child { animation: idea 2s ease-in-out infinite }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+.dock { display: none }
+@media(max-width: 1100px), (pointer:coarse) and (max-width: 1366px) {
+  html { scroll-padding-bottom: 110px }
+  header { justify-content: space-between; padding: 13px 0; gap: 4px }
+  header nav { display: none }
+  .dock {
+    position: fixed; z-index: 10; display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px;
+    width: min(96%,560px); left: 50%; transform: translateX(-50%);
+    bottom: calc(8px + env(safe-area-inset-bottom)); padding: 6px;
+    border-radius: 22px; background: var(--navy); color: white;
+    box-shadow: 0 6px 22px #17192738;
+  }
+  .dock :is(a, button) {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    font: 600 12px/1.4 Arial,sans-serif; gap: 3px; height: 55px;
+    padding: 0; border: none; border-radius: 16px; color: inherit;
+  }
+  .dock svg.lucide, .moreSheet svg.lucide { width: 21px; height: 21px }
+  .dock :is([aria-current],[data-active=true]) { color: #cafa65 }
+  footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)) }
+  footer nav a { display: flex; align-items: center; min-height: 40px }
+  .actions a, .chips a { min-height: 44px }
+  .story, .project, .contact, .grid, .pair { min-width: 0 }
+}
+.moreSheet { position: fixed; margin: auto auto 0; padding: 0; background: #faf9f3; border: 0; border-radius: 24px 24px 0 0; width: min(100%,560px); color: var(--navy) }
+.moreSheet::backdrop { background: #17192788 }
+.moreSheet > div { padding: 20px 24px calc(24px + env(safe-area-inset-bottom)) }
+.moreSheet button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0 }
+.moreSheet a { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border) }
+@media(max-width: 820px) {
+  .builds { grid-template-columns: 1fr }
+  .pair { grid-template-columns: 1fr }
+  .project { grid-template-columns: 1fr; gap: 16px }
+  .hero .actions { gap: 6px }
+  .hero .button { padding: 14px }
+}
+@media(max-width: 520px) {
+  .brand { font-size: 18px; gap: 6px }
+  .brand img { width: 39px; height: 39px }
+  .columns { gap: 24px 12px; font-size: 14px }
+  .contactForm { padding: 16px }
+  .contactForm input { min-width: 0 }
+  .story h2, .contact h1, .journey h3, .panel small { overflow-wrap: anywhere }
+  .grid, .pair, .contact, .project, .story, .hero { grid-template-columns: minmax(0,1fr) }
+  .panel small { letter-spacing: .04em }
+  .hero small { font-size: 10px }
+  .hero .actions { font-size: 14px }
+  .shelf span { font-size: 13px; padding: 10px 7px }
+}
+@media(max-width: 360px) {
+  .brand { font-size: 16px }
+  .dock :is(a,button) { font-size: 11px }
+  .hero .button { padding: 12px 9px }
+  .hero .actions { font-size: 13px }
+  .shelf { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  .shelf span i { display: none }
+}
+
+/* Navigation never inherits a CTA background. */
+#top nav a, #top nav a:is(:hover,:focus-visible,:active) {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  transition: none;
+}
+#top nav a:hover svg { transform: translateY(-2px) }
+.heroSocial { display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-top:18px }
+.heroSocial a { display:inline-flex; align-items:center; min-height:44px; gap:7px; font-size:15px }
+.heroSocial svg.lucide:first-child { width:24px; height:24px; color:#d91d37 }
+.heroSocial a + a svg.lucide:first-child { color:#af287c }
+.heroSocial svg.lucide:last-child { width:15px; color:#68677b; transition:transform .2s }
+.heroSocial a:hover svg:last-child { transform:translate(2px,-2px) }
+.scrollTop {
+  position: fixed; z-index: 8; bottom: calc(22px + env(safe-area-inset-bottom));
+  right: max(10px,env(safe-area-inset-right)); width: 44px; height: 44px;
+  display: grid; place-items: center; padding: 0; border-radius: 50%;
+  background: #cafa65; color: var(--navy); border: 1.5px solid;
+  box-shadow: 2px 3px var(--navy);
+}
+.notebook { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.notebook a { padding: clamp(20px,3vw,32px); background: #f1edff; border: 1.5px solid; border-radius: 18px }
+.notebook a:nth-child(2), .notebook a:nth-child(3) { background: #ebf8d4 }
+.notebook a:hover { box-shadow: 4px 5px var(--navy) }
+.notebook p { font-weight: 400; margin: 0; font-size: 17px }
+.notebook .inlineIcon svg { font-size: 18px }
+@media(max-width: 680px) {
+  .notebook { grid-template-columns: 1fr }
+  .notebook a:nth-child(3) { background: #f1edff }
+  .notebook a:nth-child(4) { background: #ebf8d4 }
+}
+@media(max-width: 360px) {
+  .heroSocial { gap: 12px }
+  .brand { gap: 4px; font-size: 15px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .loader:not(.compact) { animation: arrive .15s .18s backwards }
+}
+
+@media(max-width:1100px), (pointer:coarse) and (max-width:1366px) {
+  .scrollTop { bottom: calc(90px + env(safe-area-inset-bottom)) }
+  header#top { justify-content:center }
+}
+body:has(.studio) :is(.dock, header#top, footer) { display:none }

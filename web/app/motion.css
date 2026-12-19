@@ -1,0 +1,89 @@
+/* Keep icon dimensions independent from full-width illustrations. */
+svg.lucide { width: 1.15em; height: 1.15em; margin: 0; border: none; border-radius: 0 }
+header nav a, .chips a { display: inline-flex; align-items: center; gap: 6px }
+header nav a { font-size: 15px; padding-block: 8px }
+@media (max-width: 1020px) {
+  header { justify-content: center }
+  header nav { justify-content: center; gap: 6px 14px }
+}
+@media (max-width: 560px) {
+  header nav { display: grid; grid-template-columns: repeat(3,auto); gap: 4px 10px }
+  header nav a { font-size: 13px; gap: 4px }
+}
+.channelArt {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 215px;
+  margin-bottom: 25px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(#17192730 1px, transparent 1.5px) 0 0 / 16px 16px;
+}
+.channelArt.youtube { background-color: #ffceb5 }
+.channelArt.instagram { background-color: #e3daff }
+.panel { padding: clamp(16px, 3vw, 30px) }
+.panel h2 { display: flex; margin: 10px 0 }
+.disc {
+  position: absolute;
+  width: 182px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff8da;
+  border: 1.5px solid;
+}
+.instagram .disc { background: #cafa65 }
+.screen, .sticker {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--navy);
+  box-shadow: 5px 6px var(--navy);
+  border-radius: 22px;
+}
+.screen {
+  position: relative;
+  width: 166px;
+  height: 108px;
+  color: white;
+  font-size: 44px;
+  background: #f72d39;
+  transform: rotate(-7deg);
+}
+.instagram .screen {
+  background: radial-gradient(circle at bottom left,#ffdf67 8%,#f74462 42%,#ac29ad 70%,#6155ee);
+  width: 126px;
+  height: 126px;
+  transform: rotate(9deg);
+  font-size: 60px;
+  border-radius: 32px;
+}
+.sticker {
+  position: absolute;
+  left: calc(50% - 122px);
+  top: 21%;
+  background: white;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+.sticker.right { left: calc(50% + 68px); top: 60%; background: #ffdb6d; transform: rotate(12deg) }
+.track { position: absolute; bottom: 12px; width: 78%; height: 4px; background: #74081766 }
+.track::before { content: ''; display: block; width: 75%; height: 100%; background: white; transform-origin: left }
+.contactForm button:has(.loader) { opacity: 1 }
+@keyframes progress { from { transform: scaleX(.1) } to { transform: scaleX(1) } }
+@keyframes float { 50% { translate: 0 -9px; rotate: 5deg } }
+@keyframes arrive { from { opacity: 0; translate: 0 12px } }
+@media (prefers-reduced-motion: no-preference) {
+  .screen { animation: float 3.8s ease-in-out infinite }
+  .sticker { animation: float 3s ease-in-out infinite reverse }
+  .right { animation-delay: -1.5s }
+  .track::before { animation: progress 4s ease-in-out infinite alternate }
+  .screen, .sticker, .panel, .shelf a, .button { transition: scale .3s, translate .3s, box-shadow .3s }
+  .panel:is(:hover,:focus-visible) .screen { scale: 1.08 }
+  .panel:is(:hover,:focus-visible) .sticker { scale: 1.15 }
+  .panel:hover, .shelf a:hover, .button:hover { translate: 0 -4px }
+  details[open] > div { animation: arrive .36s ease-out }
+}
