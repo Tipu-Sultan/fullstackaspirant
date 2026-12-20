@@ -19,6 +19,9 @@ export const viewport: Viewport = { viewportFit: 'cover', themeColor: '#faf9f3' 
 
 export const metadata = {
   metadataBase: origin,
+  verification: {
+    google: 'MgAlLUfNQ_EqUemSJdUo_t6xAWPCvcvQEQkMO4LJBho',
+  },
   authors: [{ name: 'FullStack Aspirant' }],
   title: { default: 'FullStack Aspirant', template: '%s | FullStack Aspirant' },
   description: 'Software development and general studies from FullStack Aspirant.',
